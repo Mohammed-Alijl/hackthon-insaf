@@ -1,28 +1,29 @@
-# دِرع | DIR3 — تحقّق قبل أن تثق
+# دِرع | DIR3
 
-**مشروع الهاكاثون الحالي داخل [dir3](dir3/).** ابدأ من [دليل التشغيل والفرعين](dir3/README.md) و[عقد الفريق](dir3/docs/TEAM_CONTRACT.md). محمد ينفّذ واجهات المواطنين، والمطوّر الثاني ينفّذ مراجعة المحامين.
+تحقّق قبل أن تثق
 
-<details>
-<summary>أرشيف هوية إنصاف السابقة</summary>
+Arabic RTL hackathon MVP. Citizens look up a number or submit a private report. Lawyers review evidence, approve warnings and revoke them. [Team contract](docs/TEAM_CONTRACT.md).
 
-# إنصاف
+## Run locally from the repository root
+PHP 8.4, Composer, SQLite with pdo_sqlite, Node 22 and npm.
 
-![هوية إنصاف](docs/brand.png)
+```bash
+composer install
+if [ ! -f .env ]; then cp .env.example .env && php artisan key:generate; fi
+touch database/database.sqlite
+php artisan migrate
+php artisan db:seed --class=DemoLawyerSeeder
+npm ci
+npm run build
+php artisan serve
+```
 
-يجمع الرمز بين سقف خيمة وكفّتَي ميزان. الاسم وعبارة «لكلّ إنسانٍ حقّ» مقترحان إلى حين تحديد المشكلة التي سيعالجها المشروع.
+The local seeder prompts for a password of at least 12 characters for a new lawyer. Alternatively set DEMO_LAWYER_PASSWORD privately in .env. Existing passwords and decisions remain unchanged. Never share .env, APP_KEY, database files or evidence.
 
-## ملفات الفريق
+## Live demo
+Use synthetic data only. Keep the demo on localhost. Use separate browser profiles for the citizen and lawyer.
 
-افتح [دليل الهوية](docs/brand.html) محليًا في المتصفح. تعمل الخطوط والصور دون اتصال بالإنترنت.
-
-- استخدم [الشعار الداكن](public/brand/logo.svg) فوق العاجي، و[الشعار الفاتح](public/brand/reverse.svg) فوق البنّي، و[الرمز](public/brand/mark.svg) للمساحات الصغيرة.
-- استلهمنا الذهبي والبنّي وخط الواجهة من [موقع الهاكاثون](https://hackathon.training/) و[ملف تنسيقاته](https://hackathon.training/_nuxt/entry.BEp3NYiM.css). خصّصنا الذهبي الداكن `#98700C` للرمز على الخلفية الفاتحة.
-- اكتب بالحبر الداكن على الأزرار الذهبية. استخدم البنّي للروابط المسطّرة على العاجي.
-- استخدم الخط الأميري العريض للعناوين الكبيرة، وآي بي إم بلكس العربي بحجم ١٨ بكسل للنصوص ووزن ٧٠٠ للأزرار. ترافق الخطوط [تراخيصها](public/brand/fonts).
-- ابدأ بالفعل الذي يحتاجه القارئ. عند حدوث خطأ، اشرح كيف يمكنه تصحيحه.
-
-## عند إعداد لارافيل
-
-اضبط لغة الصفحة على العربية واتجاهها من اليمين إلى اليسار، واربط [ملف الهوية](public/brand/brand.css) من المسار `/brand/brand.css`. يوفّر الملف الخطوط والألوان دون فرض تنسيق على صفحات التطبيق.
-
-</details>
+1. Open http://127.0.0.1:8000 and check the seeded example 0591234567 under +970. A pending report gives no warning.
+2. Open http://127.0.0.1:8000/lawyer/login with lawyer@dir3.test and your local password. Review the evidence and approve with a reason of at least 10 characters.
+3. Repeat the lookup, then compare the same digits under +972. Revoke the approval and check again.
+4. To demonstrate submission, use a synthetic screenshot (JPEG/PNG, up to three files of 2 MiB each). Never use real personal information in the demo.
