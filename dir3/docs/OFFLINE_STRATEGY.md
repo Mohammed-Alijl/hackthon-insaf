@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # يعمل دون إنترنت — planned offline behavior
 The manifest is linked. Icons, service worker, offline shell and install prompts are pending. P0 offline access does not require installing the PWA.
 

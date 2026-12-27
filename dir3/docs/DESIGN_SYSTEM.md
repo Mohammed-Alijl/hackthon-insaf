@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only. Retain only the visual tokens and typography.
+
 # دِرع · Design system
 Calm, human, professional protection. A minimal geometric shield with a subtle reassuring human cue and prominent دِرع wordmark is a direction for later exploration. No final mark or composition yet. Avoid government, banking, corporate, security-console and generic SaaS patterns, nested cards, gradients, glass, vulnerable-person photos and hacker imagery.
 

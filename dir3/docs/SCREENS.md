@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # Screen contracts
 Mobile first at 390 × 844, stress test 360 × 800, adapt at 1440 × 1024. IDs identify destinations, not a forced sequence. Copy is provisional. Use **مثال توضيحي بانتظار المراجعة القانونية** on sample guidance. See [flows](USER_FLOWS.md).
 

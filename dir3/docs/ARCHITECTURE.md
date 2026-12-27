@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # Application boundaries
 [Installed stack](../AGENTS.md) · [Schema](DATABASE.md) · [Offline](OFFLINE_STRATEGY.md)
 

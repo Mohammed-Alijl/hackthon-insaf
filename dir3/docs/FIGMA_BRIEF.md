@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # DIR3 | دِرع — standalone design prompt for the next phase
 
 When design work is authorized, create an editable native Figma Design file for a mobile-first Arabic RTL protection PWA for displaced people in Gaza shelters. UCAS hackathon “هاكثون الرقمنة من أجل العدالة والحماية والوصول في مراكز الإيواء”. Residents include older adults, women, girls and people with disabilities or low literacy using shared phones on unreliable networks. Help them identify exploitation, understand rights and find support without accounts. Primary promise حمايتك الرقمية تبدأ من هنا. Alternative اكتشف الخطر، اعرف حقك، واحمِ نفسك.

@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # Data model
 Only Laravel defaults exist now. Keep the default users, password reset tokens, sessions, cache/locks, jobs/batches and failed jobs migrations. File sessions/cache and sync queues avoid using those infrastructure tables for case data. P0 requires no user-submitted records.
 

@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # Journey map
 IDs reference [screen contracts](SCREENS.md). No login or compulsory introduction.
 

@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # Product
 **دِرع • حمايتك الرقمية تبدأ من هنا**  
 اكتشف الخطر، اعرف حقك، واحمِ نفسك

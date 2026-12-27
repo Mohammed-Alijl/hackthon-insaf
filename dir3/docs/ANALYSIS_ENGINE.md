@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # افحص رسالة — planned deterministic contract
 Accept pasted WhatsApp, SMS, Facebook, Telegram or other plain text. Run entirely in memory. No telemetry, link previews, network calls, HTML insertion or evaluation. Limit to 5,000 characters with visible validation. Render via textContent or escaped Blade. Never echo full messages into logs or results.
 

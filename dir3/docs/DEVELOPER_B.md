@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # Developer B • execute now on feature/logic
 
 Start immediately in dir3. Read docs/MVP_EXECUTION.md and implement its exact named exports, data shapes, status codes and paths. Continue until functional. No packages, automated tests, extra docs, plans or refactors. Only essential builds and manual smoke. Never edit A's routes/web.php, app.js, views, CSS, configuration or dependencies.

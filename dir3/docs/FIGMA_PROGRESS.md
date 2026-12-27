@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # Phase 02 · Figma delivery
 
 [DIR3 — دِرع | Digital Protection Platform](https://www.figma.com/design/w6LzXe9UNPI2XCNv5wEaO8) · File key `w6LzXe9UNPI2XCNv5wEaO8` · [Present from Home](https://www.figma.com/proto/w6LzXe9UNPI2XCNv5wEaO8/DIR3?node-id=7-3231&starting-point-node-id=7%3A3231) · [Prototype start frame](https://www.figma.com/design/w6LzXe9UNPI2XCNv5wEaO8?node-id=7-3231)

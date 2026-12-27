@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # 150-minute delivery budget
 Rebase on actual remaining time. Reserve the last 15 minutes for testing and rehearsal. [Scope cuts](MVP.md) · [Status](PROGRESS.md)
 

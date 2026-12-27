@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # Mohammed • execute now on feature/frontend
 
 Start implementing inside dir3 immediately. Read docs/MVP_EXECUTION.md for the binding interface, inspect existing files and use connected Figma MCP get_design_context and screenshots for each assigned frame. Continue to functional MVP. No new plan, packages, tests, refactors or extra docs. User prioritizes only build and manual smoke. Preserve other work.

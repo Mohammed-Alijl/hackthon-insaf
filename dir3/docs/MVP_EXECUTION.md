@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # DIR3 • 90-minute integration contract
 
 Work inside dir3 under the parent Git repository. Laravel 13, Blade RTL shell, named home route, Tajawal, CSS tokens, Vite, Alpine, Lucide, SQLite defaults and manifest exist. Only a brand placeholder renders. No engines, product components, reports or worker yet. Phase 03 priority overrides older docs. No packages, automated tests or extra documentation.

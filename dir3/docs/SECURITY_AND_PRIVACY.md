@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # Privacy boundaries
 No real cases during the hackathon. Debug is local only. Before deployment require HTTPS, debug off, secure HttpOnly session cookies, CSRF protection, restricted access, reviewed handling procedures, encryption keys outside source control and an approved retention schedule.
 

@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # هل أتعرض للاستغلال؟ — planned decision engine
 Use the six category labels in [07](SCREENS.md), keyed aid_fraud, blackmail, image_abuse, impersonation, data_theft and aid_exploitation. Import UTF-8 JSON via Vite. Each version contains trees with a start ID, questions, answer edges and terminal recommendations. No executable expressions or network dependency.
 

@@ -1,31 +1,37 @@
 # دِرع | DIR3
-حمايتك الرقمية تبدأ من هنا
+تحقّق قبل أن تثق
 
-Arabic-first digital protection for displaced communities in Gaza. [Current status](docs/PROGRESS.md) · [Project instructions](AGENTS.md)
+**Foundation ready. Features pending.** Work from this folder. Read [TEAM_CONTRACT.md](docs/TEAM_CONTRACT.md) and [AGENTS.md](AGENTS.md). All previous planning documents are archived.
 
-## Local development
-From the parent Git repository run `cd dir3`. This workspace is initialized. Run `php artisan serve` and open http://127.0.0.1:8000. The root shows only the project name. For live asset updates run `npm run dev` in a second terminal. For local production assets stop Vite dev and run `npm run build`.
+## Start from the repository root
+Use a clean checkout. Keep existing changes on their own branch. Pick only your own branch command.
 
-For a **fresh checkout only**, use the versions in AGENTS.md with pdo_sqlite, mbstring, XML and curl enabled.
+```bash
+git fetch origin
+git switch -c feature/public origin/main    # A · Mohammed
+# OR
+git switch -c feature/lawyer origin/main    # B · colleague
+```
 
-```sh
+PHP 8.4, Composer, SQLite with pdo_sqlite, Node 22 and npm. Run on each computer.
+
+```bash
+cd dir3
 composer install
-cp -n .env.example .env
+if [ ! -f .env ]; then cp .env.example .env && php artisan key:generate; fi
 touch database/database.sqlite
-php artisan key:generate
 php artisan migrate
 npm ci
 npm run build
 php artisan serve
 ```
 
-Keep the key stable on existing installations. Never publish .env or SQLite files. Local debug mode is unsuitable for real reports. No queue worker required.
+Open http://127.0.0.1:8000. Never regenerate a working APP_KEY. Use synthetic data only. No existing staff login until B implements it.
 
-## Verification
-`php artisan about` · `php artisan migrate:status` · `php artisan test` · `vendor/bin/pint --test` · `npm run build`
+## Paste your prompt into Codex
+**A** — Implement Developer A's citizen MVP now in dir3. Follow AGENTS.md and docs/TEAM_CONTRACT.md. Start with exact phone lookup, then pending reports with private evidence, then awareness. Stay in A's paths. No Figma or automated tests. Build and manually smoke check.
 
-## Reading order
-- [Product](docs/PRODUCT.md), [priorities](docs/MVP.md), [roadmap](docs/IMPLEMENTATION_PLAN.md), [demo](docs/HACKATHON_DEMO.md)
-- [Figma prompt](docs/FIGMA_BRIEF.md), [tokens](docs/DESIGN_SYSTEM.md), [screens](docs/SCREENS.md), [flows](docs/USER_FLOWS.md)
-- [Architecture](docs/ARCHITECTURE.md), [database](docs/DATABASE.md), [privacy](docs/SECURITY_AND_PRIVACY.md), [offline](docs/OFFLINE_STRATEGY.md)
-- [Analyzer](docs/ANALYSIS_ENGINE.md), [legal trees](docs/LEGAL_ENGINE.md)
+**B** — Implement Developer B's lawyer MVP now in dir3. Follow AGENTS.md and docs/TEAM_CONTRACT.md. Start with demo staff seeding and authentication, then protected evidence review, decision logging and revocation. Stay in B's paths. No Figma or automated tests. Build and manually smoke check.
+
+## Integrate
+Commit only your files. Push your own branch with `git push -u origin HEAD` and open a PR to main. Merge both PRs, pull main with `git pull --ff-only`, run migrations and rebuild. Run the joint smoke in the contract on one machine.

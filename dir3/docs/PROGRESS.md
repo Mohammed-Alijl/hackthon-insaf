@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # Progress · 2026-12-27
 **Phase 02 Figma design complete.** See [design handoff and node links](FIGMA_PROGRESS.md). Awaiting visual approval for Laravel implementation.
 

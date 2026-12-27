@@ -1,3 +1,5 @@
+> **Superseded** by the [DIR3 team contract](TEAM_CONTRACT.md). Archived scope only.
+
 # Release scope
 |Priority|Deliverable|Demo gate|
 |---|---|---|
