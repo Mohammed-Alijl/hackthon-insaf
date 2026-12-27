@@ -26,8 +26,19 @@ class ReportController extends Controller
             'reporter_name' => ['nullable', 'string', 'max:100'],
             'reporter_phone' => ['nullable', 'string', 'max:32'],
             'contact_consent' => ['nullable', 'boolean'],
-            'evidences' => ['required', 'array', 'min:1', 'max:5'],
-            'evidences.*' => ['file', 'mimetypes:image/jpeg,image/png', 'max:5120'],
+            'evidences' => ['required', 'array', 'min:1', 'max:3'],
+            'evidences.*' => ['file', 'image', 'mimetypes:image/jpeg,image/png', 'max:2048'],
+        ], [
+            'evidences.*.uploaded' => 'تعذّر رفع الصورة. الحد الأقصى ٢ ميغابايت للصورة.',
+            'evidences.*.image' => 'اختر لقطة شاشة صالحة بصيغة JPEG أو PNG.',
+            'evidences.*.mimetypes' => 'الصور المقبولة بصيغة JPEG أو PNG فقط.',
+            'evidences.*.max' => 'الحد الأقصى ٢ ميغابايت للصورة.',
+            'evidences.required' => 'أرفق صورة واحدة على الأقل.',
+            'evidences.max' => 'اختر ثلاث صور على الأكثر.',
+            'description.min' => 'اكتب وصفًا من ١٠ أحرف على الأقل.',
+            'incident_date.before_or_equal' => 'لا يمكن أن يكون تاريخ الواقعة في المستقبل.',
+            'required' => 'أكمل الحقول المطلوبة.',
+            'in' => 'اختر قيمة من الخيارات المتاحة.',
         ]);
 
         // Throws ValidationException (phone/country) before any file is stored.
@@ -60,7 +71,7 @@ class ReportController extends Controller
 
                 $disk = Storage::disk('evidence');
 
-                foreach (request()->file('evidences') as $file) {
+                foreach ($validated['evidences'] as $file) {
                     $extension = $file->getMimeType() === 'image/png' ? 'png' : 'jpg';
                     $path = 'reports/'.Str::random(40).'.'.$extension;
                     $disk->putFileAs('', $file, $path);

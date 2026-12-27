@@ -16,13 +16,17 @@ class LookupController extends Controller
             'country' => ['nullable', 'in:970,972'],
         ]);
 
-        $hasWarning = $phones->hasActiveWarning(
+        $normalized = $phones->normalize(
             $validated['phone'],
             isset($validated['country']) ? '+'.$validated['country'] : null
         );
 
         return response()
-            ->view('welcome', ['lookedUp' => true, 'hasWarning' => $hasWarning])
+            ->view('welcome', [
+                'lookedUp' => true,
+                'hasWarning' => $phones->hasActiveWarning($normalized),
+                'lookupCountry' => substr($normalized, 1, 3),
+            ])
             ->header('Cache-Control', 'private, no-store');
     }
 }

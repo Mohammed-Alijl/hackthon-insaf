@@ -7,7 +7,7 @@
         $statusLabels = [
             'pending' => 'بانتظار المراجعة',
             'under_review' => 'قيد المراجعة',
-            'approved' => 'معتمد — تحذير نشط',
+            'approved' => 'معتمد',
             'rejected' => 'مرفوض',
             'needs_info' => 'يلزم معلومات إضافية',
             'revoked' => 'أُلغي الاعتماد',
@@ -28,7 +28,10 @@
 
     <h1 class="mt-3 text-h1 font-extrabold leading-heading text-brand">{{ $categories[$report->category] ?? $report->category }}</h1>
     <p class="mt-1 flex flex-wrap items-center gap-2 text-small text-support">
-        <span class="rounded-pill bg-surface px-3 py-1 font-bold text-brand ring-1 ring-border">{{ $statusLabels[$currentStatus] ?? $currentStatus }}</span>
+        <span class="rounded-pill bg-surface px-3 py-1 font-bold text-brand ring-1 ring-border">{{ $statusLabels[$currentStatus] ?? $currentStatus }}
+            @if ($currentStatus === 'approved')
+                · {{ $report->warning_expires_at?->isPast() ? 'انتهى التحذير' : 'تحذير نشط' }}
+            @endif</span>
         <span>عبر {{ $platforms[$report->platform] ?? $report->platform }}</span>
         <span>· وصل في {{ $report->created_at->format('Y/m/d H:i') }}</span>
         @if ($report->incident_date)<span>· الحادثة {{ $report->incident_date->format('Y/m/d') }}</span>@endif
@@ -108,8 +111,10 @@
             <div>
                 <label for="status" class="mb-1 block text-small font-bold">القرار</label>
                 <select id="status" name="status" required class="min-h-touch w-full rounded-md border border-border bg-background px-3">
+                    <option value="" disabled selected>اختر القرار بعد مراجعة الأدلة</option>
                     @foreach ($reviewOptions as $value => $label)
-                        <option value="{{ $value }}" @selected(old('status', $currentStatus) === $value)>{{ $label }}</option>
+                        @continue($value === 'revoked' && $currentStatus !== 'approved')
+                        <option value="{{ $value }}">{{ $label }}</option>
                     @endforeach
                 </select>
             </div>
@@ -123,7 +128,7 @@
                 <input id="warning_expires_at" name="warning_expires_at" type="datetime-local" value="{{ old('warning_expires_at') }}"
                        class="min-h-touch w-full rounded-md border border-border bg-background px-3">
             </div>
-            <button type="submit" class="flex min-h-touch w-full items-center justify-center rounded-md bg-brand px-4 text-body font-bold text-white hover:bg-primary-900 sm:w-auto">
+            <button type="submit" class="flex min-h-touch w-full items-center justify-center rounded-md bg-brand px-4 text-body font-bold text-surface hover:bg-primary-900 sm:w-auto">
                 حفظ القرار
             </button>
         </form>

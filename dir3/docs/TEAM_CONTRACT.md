@@ -1,7 +1,7 @@
 # DIR3 · تحقّق قبل أن تثق
 
-## Start now
-Foundation only. The root is a placeholder. Models, migration, labels, lookup service and private disk exist. Both developers branch independently from the same published main. See [setup](../README.md). Only this contract and AGENTS.md govern the MVP.
+## MVP handoff
+Citizen lookup, reporting and lawyer review are implemented. The sections below describe ownership and the demo flow. See [setup](../README.md). Only this contract and AGENTS.md govern the MVP.
 
 **A • Mohammed • feature/public** — build in order
 1. RTL home and POST /lookup. Use hasActiveWarning only. Show a neutral warning or the no-warning text below. No public accusation or directory of numbers.

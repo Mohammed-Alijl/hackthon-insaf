@@ -27,3 +27,39 @@
         }
     }
 }
+
+.mark {
+    display: inline-block;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    vertical-align: middle;
+    flex: none;
+}
+.mark img { position: absolute; width: 39.84%; top: 33.59%; height: 57.82%; }
+.mark img:first-child { width: 23.44%; height: 23.44%; top: 7.81%; left: 38.28%; }
+.mark img:nth-child(2) { left: 10.16%; }
+.mark img:last-child { left: 50%; }
+.citizen { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+.hero-trim {
+    position: absolute;
+    z-index: -1;
+    left: -110px;
+    top: -144px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px #14b8a620, 0 0 0 55px #14b8a614, 0 0 0 86px #14b8a60c;
+}
+.dock {
+    @apply fixed inset-x-0 bottom-0 z-10 border-t border-border bg-surface shadow-soft;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+.dock a { @apply flex min-h-19 flex-1 flex-col items-center justify-center gap-1 text-small font-medium text-support; }
+.dock span { @apply grid h-8 w-14 place-items-center rounded-pill; }
+.dock svg { @apply size-5; }
+.dock [aria-current] { @apply font-bold text-brand; }
+.dock [aria-current] span { @apply bg-primary-100; }
+#report :is(select,textarea,input:not([type=checkbox])) { @apply min-w-0 border-muted; }
+#report input::file-selector-button { @apply me-2 rounded-sm bg-primary-100 px-3 py-1 font-bold text-brand; }
+#report fieldset { min-width: 0; }

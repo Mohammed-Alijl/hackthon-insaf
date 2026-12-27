@@ -8,15 +8,21 @@
     <link rel="manifest" href="/manifest.webmanifest">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="pb-20">
+<body class="citizen">
+    <header class="mx-auto flex min-h-19 max-w-3xl items-center justify-between px-5">
+        <a href="{{ route('home') }}" class="flex items-center gap-1 text-display font-extrabold text-brand"><x-mark />دِرع</a>
+        <a href="{{ route('lawyer.login') }}" class="flex min-h-touch items-center gap-2 text-small font-bold text-brand">
+            <i data-lucide="scale" class="size-5"></i> دخول المحامين
+        </a>
+    </header>
     @yield('content')
-
-    <nav class="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] shadow-soft" aria-label="التنقل الرئيسي">
-        <div class="mx-auto flex w-full max-w-3xl px-2">
-            <a href="{{ route('home') }}" aria-current="page" class="flex min-h-touch flex-1 items-center justify-center text-small font-bold text-brand">الرئيسية</a>
-            <a href="{{ url('/#lookup') }}" class="flex min-h-touch flex-1 items-center justify-center text-small font-bold text-support">التحقق</a>
-            <a href="{{ url('/#report') }}" class="flex min-h-touch flex-1 items-center justify-center text-small font-bold text-support">الإبلاغ</a>
-            <a href="{{ url('/#awareness') }}" class="flex min-h-touch flex-1 items-center justify-center text-small font-bold text-support">نصائح</a>
+    <nav class="dock" aria-label="التنقل الرئيسي">
+        <div class="mx-auto flex max-w-3xl">
+            @foreach (['lookup'=>['search','التحقق'], 'report'=>['file-plus-2','تقديم بلاغ'], 'awareness'=>['book-open','نصائح الحماية']] as $id=>[$icon,$label])
+                <a href="{{ request()->routeIs('home','lookup') ? '#'.$id : route('home').'#'.$id }}" data-tab="{{ $id }}">
+                    <span><i data-lucide="{{ $icon }}"></i></span>{{ $label }}
+                </a>
+            @endforeach
         </div>
     </nav>
 </body>

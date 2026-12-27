@@ -8,6 +8,7 @@ use App\Models\Report;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -47,9 +48,10 @@ class ReportController extends Controller
 
     public function show(Report $report): View
     {
-        $report->load(['phoneNumber', 'reviewer', 'evidences', 'reviewLogs.lawyer']);
-
-        $report->reviewLogs = $report->reviewLogs->sortByDesc('created_at')->values();
+        $report->load([
+            'phoneNumber', 'reviewer', 'evidences',
+            'reviewLogs' => fn ($logs) => $logs->with('lawyer')->latest('id'),
+        ]);
 
         return view('lawyer.reports.show', ['report' => $report]);
     }
@@ -72,10 +74,16 @@ class ReportController extends Controller
         DB::transaction(function () use ($report, $newStatus, $validated, $expiresAt, $request): void {
             $locked = Report::whereKey($report->getKey())->lockForUpdate()->firstOrFail();
 
-            if ($newStatus === ReportStatus::Approved && $locked->evidences()->count() < 1) {
+            if ($newStatus === ReportStatus::Approved && ! $locked->evidences->contains(
+                fn ($item) => Storage::disk('evidence')->exists($item->file_path)
+            )) {
                 throw ValidationException::withMessages([
-                    'status' => 'لا يمكن اعتماد البلاغ قبل إرفاق دليل واحد على الأقل.',
+                    'status' => 'لا يمكن اعتماد البلاغ دون وجود ملف دليل متاح للمراجعة.',
                 ]);
+            }
+
+            if ($newStatus === ReportStatus::Revoked && $locked->status !== ReportStatus::Approved) {
+                throw ValidationException::withMessages(['status' => 'لا يمكن سحب اعتماد بلاغ غير معتمد.']);
             }
 
             $previousStatus = $locked->status;

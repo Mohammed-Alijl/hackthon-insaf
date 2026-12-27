@@ -7,7 +7,7 @@
         $statusLabels = [
             'pending' => 'بانتظار المراجعة',
             'under_review' => 'قيد المراجعة',
-            'approved' => 'معتمد — تحذير نشط',
+            'approved' => 'معتمد',
             'rejected' => 'مرفوض',
             'needs_info' => 'يلزم معلومات إضافية',
             'revoked' => 'أُلغي الاعتماد',
@@ -27,7 +27,7 @@
                 <dd class="text-h3 font-extrabold">{{ $counts['pending'] }}</dd>
             </div>
             <div class="rounded-md border border-border bg-surface px-3 py-2">
-                <dt class="text-caption text-support">تحذيرات نشطة</dt>
+                <dt class="text-caption text-support">بلاغات نشطة</dt>
                 <dd class="text-h3 font-extrabold text-brand">{{ $counts['approved'] }}</dd>
             </div>
             <div class="rounded-md border border-border bg-surface px-3 py-2">
@@ -47,7 +47,7 @@
                 @endforeach
             </select>
         </div>
-        <button type="submit" class="flex min-h-touch items-center rounded-md bg-brand px-4 text-small font-bold text-white hover:bg-primary-900">عرض</button>
+        <button type="submit" class="flex min-h-touch items-center rounded-md bg-brand px-4 text-small font-bold text-surface hover:bg-primary-900">عرض</button>
         @if ($activeStatus)
             <a href="{{ route('lawyer.reports.index') }}" class="flex min-h-touch items-center px-2 text-small font-bold text-brand underline">إلغاء التصفية</a>
         @endif
@@ -60,7 +60,10 @@
             @foreach ($reports as $report)
                 <li class="rounded-lg border border-border bg-surface p-4 shadow-soft">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="rounded-pill bg-background px-3 py-1 text-caption font-bold text-brand">{{ $statusLabels[$report->status->value] ?? $report->status->value }}</span>
+                        <span class="rounded-pill bg-background px-3 py-1 text-caption font-bold text-brand">{{ $statusLabels[$report->status->value] ?? $report->status->value }}
+                            @if ($report->status === \App\Enums\ReportStatus::Approved)
+                                · {{ $report->warning_expires_at?->isPast() ? 'انتهى التحذير' : 'تحذير نشط' }}
+                            @endif</span>
                         <span class="text-caption text-support">وصل في {{ $report->created_at->format('Y/m/d H:i') }}</span>
                         @if ($report->incident_date)
                             <span class="text-caption text-support">· تاريخ الحادثة {{ $report->incident_date->format('Y/m/d') }}</span>

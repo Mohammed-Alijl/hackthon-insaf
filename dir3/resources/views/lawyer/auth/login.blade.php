@@ -34,7 +34,7 @@
                 <input type="checkbox" name="remember" value="1" class="size-5 accent-primary-800">
                 تذكّرني على هذا الجهاز
             </label>
-            <button type="submit" class="flex min-h-touch w-full items-center justify-center rounded-md bg-brand px-4 text-body font-bold text-white hover:bg-primary-900">
+            <button type="submit" class="flex min-h-touch w-full items-center justify-center rounded-md bg-brand px-4 text-body font-bold text-surface hover:bg-primary-900">
                 تسجيل الدخول
             </button>
         </form>

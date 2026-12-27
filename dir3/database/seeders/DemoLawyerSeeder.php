@@ -14,24 +14,34 @@ class DemoLawyerSeeder extends Seeder
 {
     public function run(PhoneNumberService $phones): void
     {
-        $email = env('DEMO_LAWYER_EMAIL', 'lawyer@dir3.test');
-        $password = env('DEMO_LAWYER_PASSWORD');
-
-        if (empty($password) && app()->environment('local')) {
-            $password = 'password';
-        }
-
-        if (empty($password)) {
-            $this->command?->warn('Skipping demo lawyer: set DEMO_LAWYER_PASSWORD in .env (never commit it).');
+        if (! app()->environment('local')) {
+            $this->command?->warn('Demo data is restricted to local installations.');
 
             return;
         }
 
-        $lawyer = User::query()->firstOrNew(['email' => $email]);
-        $lawyer->name = env('DEMO_LAWYER_NAME', 'محامي تجريبي');
-        $lawyer->password = Hash::make($password);
-        $lawyer->role = 'lawyer';
-        $lawyer->save();
+        $email = env('DEMO_LAWYER_EMAIL', 'lawyer@dir3.test');
+        $lawyer = User::firstWhere('email', $email);
+
+        if (! $lawyer) {
+            $password = env('DEMO_LAWYER_PASSWORD');
+            if (! $password && $this->command) {
+                $password = $this->command->secret('Choose a local demo lawyer password (at least 12 characters)');
+            }
+
+            if (! is_string($password) || mb_strlen($password) < 12) {
+                $this->command?->warn('Set DEMO_LAWYER_PASSWORD in .env (at least 12 characters).');
+
+                return;
+            }
+
+            $lawyer = new User;
+            $lawyer->email = $email;
+            $lawyer->name = env('DEMO_LAWYER_NAME', 'محامي تجريبي');
+            $lawyer->password = Hash::make($password);
+            $lawyer->role = 'lawyer';
+            $lawyer->save();
+        }
 
         $phone = $phones->findOrCreate('+970591234567');
 
