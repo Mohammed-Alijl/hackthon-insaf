@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنصاف | دليل الهوية</title>
+<link rel="stylesheet" href="../public/brand/brand.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font:18px/1.7 var(--body)}
+header,main{padding:32px 7vw}
+header{background:linear-gradient(115deg,var(--brown),var(--ink) 70%);color:var(--ivory);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0 50% 0 0;opacity:.35;background:repeating-radial-gradient(ellipse at 30% 105%,transparent 0 16px,#e5c15888 17px,transparent 18px);mask-image:linear-gradient(to right,black,transparent)}
+nav,section,footer{display:flex;align-items:center;justify-content:space-between;position:relative}
+nav,footer{font-size:16px}
+nav{color:var(--light-gold);border-bottom:1px solid #e5c15855;padding-bottom:16px}
+section{padding:60px 0;gap:30px}
+header img{width:min(390px,85vw)}
+h1,h2,p{margin:0}
+h1{font:700 clamp(36px,4.5vw,74px)/1.6 var(--display);margin-left:5vw}
+main section{padding:12px 0 42px}
+main img{width:min(260px,75vw)}
+h2{font:700 40px/1.6 var(--display)}
+aside{display:grid;grid-template-columns:repeat(5,1fr);border-radius:14px;overflow:hidden}
+aside div{padding:18px;color:var(--ink)}
+bdi{display:block;font:14px/2 monospace}
+footer{padding-top:24px;color:var(--brown)}
+@media(max-width:800px){section{flex-direction:column;text-align:center}header,main{padding:22px 5vw}header img{width:66vw}h1{margin:0}h2{font-size:31px}aside{grid-template-columns:1fr 1fr}aside div:last-child{grid-column:span 2}footer{flex-direction:column}main section{padding-bottom:24px}}
+</style>
+<header>
+<nav><strong>◆　دليل الهوية البصرية</strong><span>غزّة　/　دليل الفريق</span></nav>
+<section><img src="../public/brand/reverse.svg" alt="إنصاف"><h1>لكلّ إنسانٍ حقّ.</h1></section>
+</header>
+<main>
+<section><div><h2>كيف نكتب في إنصاف؟</h2><p>نخاطب الناس بلغتهم، ونشرح كل خطوة بكلمات مألوفة.</p></div>
+<img src="../public/brand/logo.svg" alt="إنصاف على خلفية فاتحة"></section>
+<aside>
+<div style="background:var(--gold)">ذهبي<bdi>#C8A22B</bdi></div>
+<div style="background:var(--light-gold)">ذهبي فاتح<bdi>#E5C158</bdi></div>
+<div style="background:var(--brown);color:var(--ivory)">بنّي<bdi>#4A2E1A</bdi></div>
+<div style="background:var(--ink);color:var(--ivory)">حبر<bdi>#26160C</bdi></div>
+<div style="box-shadow:inset 0 0 0 1px #dbcdb7;border-radius:14px 0 0 14px">عاجي<bdi>#FAF6EE</bdi></div>
+</aside>
+<footer><span>الخط الأميري للاسم والعناوين الكبيرة</span><strong>آي بي إم بلكس العربي للنصوص والأزرار</strong></footer>
+</main>
+</html>
