@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+@import '@fontsource/tajawal/400.css';
+@import '@fontsource/tajawal/500.css';
+@import '@fontsource/tajawal/700.css';
+@import '@fontsource/tajawal/800.css';
+@import './tokens.css';
+
+@source '../views';
+@source '../js';
+
+@layer base {
+    html {
+        font-synthesis: none;
+        @apply bg-background font-sans text-body leading-reading text-ink;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-brand);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}

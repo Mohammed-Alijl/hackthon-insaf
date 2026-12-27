@@ -1,0 +1,13 @@
+{
+    "id": "/",
+    "name": "دِرع",
+    "short_name": "دِرع",
+    "description": "حمايتك الرقمية تبدأ من هنا",
+    "lang": "ar",
+    "dir": "rtl",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#F5FAF9",
+    "theme_color": "#115E59"
+}
